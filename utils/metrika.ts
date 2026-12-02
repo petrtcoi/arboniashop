@@ -7,10 +7,16 @@ type YmFunction = (counterId: number, method: string, ...params: unknown[]) => v
 /** Отправляет достижение цели. Безопасно на сервере и пока счётчик ещё не загрузился. */
 export function reachGoal(id: string): void {
 	if (typeof window === 'undefined') return
-	const ym = (window as unknown as { ym?: unknown }).ym
-	if (typeof ym !== 'function') return
+	const w = window as unknown as Record<string, unknown>
 	try {
-		;(ym as YmFunction)(METRIKA_COUNTER_ID, 'reachGoal', id)
+		// Счётчик подключён через react-yandex-metrika (watch.js): глобальной ym нет, есть yaCounter<ID>
+		const counter = w[`yaCounter${METRIKA_COUNTER_ID}`] as { reachGoal?: (goal: string) => void } | undefined
+		if (counter && typeof counter.reachGoal === 'function') {
+			counter.reachGoal(id)
+			return
+		}
+		const ym = w.ym
+		if (typeof ym === 'function') (ym as YmFunction)(METRIKA_COUNTER_ID, 'reachGoal', id)
 	} catch (error) {
 		// Метрика не должна ломать страницу
 	}

@@ -75,7 +75,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 								sectionQnty: +sectionQnty,
 								price: price.noConsole,
 							})
-							const colorGen = color.id === '9016' ? 'Белый' : color.id === '7016' ? 'Серый' : 'Антрацит металлик'
+							const colorGen = color.id === '9016' ? 'Белый' : color.id === '7016' ? 'Серый' : color.id === '9005' ? 'Чёрный' : 'Антрацит металлик'
 
 							content += `<offer id="${offerId}">`
 

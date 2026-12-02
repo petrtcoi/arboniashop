@@ -756,7 +756,7 @@ const Bestsellers: React.FC<BestsellersProps> = props => {
                                         flexGrow: 1,
                                         borderBottom: '1px dotted black'
                                     }} />
-								<Box sx={{ ...styles.smallText }}>белый</Box>
+								<Box sx={{ ...styles.smallText }}>белый, RAL 7016, SF-3</Box>
 							</Box>
 							<Box
                                 sx={{

@@ -23,6 +23,9 @@ type Return = {
 	oldPriceString: string
 }
 
+/** Зачёркнутая цена до скидки — та же формула, что и на сайте (цена / DISCOUNT). */
+export const getOldPrice = (price: number): number => Math.floor(price / DISCOUNT)
+
 const getRadiatorData = ({ model, color, connection, sectionQnty, price }: Props): Return => {
 	const sectionQntyString: string = sectionQnty < 10 ? '0' + sectionQnty.toString() : sectionQnty.toString()
 	return {
@@ -32,7 +35,7 @@ const getRadiatorData = ({ model, color, connection, sectionQnty, price }: Props
 		dt50String: `${Math.floor(+model.dt50 * sectionQnty)}`,
 		dt60String: `${Math.floor(+model.dt60 * sectionQnty)}`,
 		priceString: formatPrice(price),
-		oldPriceString: formatPrice(Math.floor(price / DISCOUNT)),
+		oldPriceString: formatPrice(getOldPrice(price)),
 	}
 }
 

@@ -16,6 +16,7 @@ import { CurrencyContext } from '../../contexts/currencyContext';
 import { initialState, reducer, ShoppingCartContext } from './../../contexts/shoppingCartContext';
 
 import useGetCurrency from '../../api_utils/useGetCurrency';
+import { isIndexableSectionModel } from '../../utils/sectionPages';
 import { trackPage } from '../../utils/trackEvent';
 import { GoToFormButton } from '../GoToFormButton';
 
@@ -48,7 +49,8 @@ const Layout = ({ children }: LayoutProps) => {
 	let canonicalPath = normalizedPath
 	if (/^\/models\/[^/]+\/[^/]+$/.test(canonicalPath)) {
 		const parts = canonicalPath.split('/')
-		canonicalPath = `/models/${parts[2]}`
+		// Страницы 2180 и 3180 по числу секций индексируются: канонический адрес — они сами
+		if (!isIndexableSectionModel(parts[2])) canonicalPath = `/models/${parts[2]}`
 	}
 	const canonicalUrl = `${SITE_URL}${canonicalPath}`
 

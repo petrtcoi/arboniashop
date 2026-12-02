@@ -28,14 +28,25 @@ const INDEXABLE_MODEL_VARIANT_IDS = new Set([
 
 module.exports = {
 	siteUrl: process.env.SITE_URL || 'https://arboniashop.ru',
-	exclude: ['/accepted', '/order/*', '/feed.yml', '/catalog/2180-stock'],
+	exclude: ['/accepted', '/order/*', '/feed.yml', '/catalog/2180-stock', '/radiators/*'],
 	transform: async (config, path) => {
 		if (path.startsWith('/models/')) {
 			const modelPath = path.replace(/^\/models\//, '').replace(/\/$/, '')
 
-			// Remove section-level URLs like /models/:id/:sections from sitemap.
+			// Section-level URLs /models/:id/:sections: only series 2180 and 3180 are indexable.
 			if (modelPath.includes('/')) {
-				return null
+				const [modelId, sections] = modelPath.split('/')
+				const isIndexableSeries = modelId.startsWith('2180-') || modelId.startsWith('3180-')
+				if (!isIndexableSeries || !/^\d+$/.test(sections)) {
+					return null
+				}
+				return {
+					loc: path,
+					changefreq: 'daily',
+					priority: 0.6,
+					lastmod: new Date().toISOString(),
+					alternateRefs: config.alternateRefs ?? [],
+				}
 			}
 
 			// Keep family hubs and the stable, commercially useful stock variants.

@@ -1,6 +1,8 @@
 import { Box, Button, CircularProgress, Link, Typography } from '@mui/material'
 import React, { FormEvent, useMemo, useRef, useState } from 'react'
 
+import { reachGoal } from '../../utils/metrika'
+
 type LeadWidgetProps = {
 	webhook?: string
 	successUrl?: string
@@ -94,6 +96,7 @@ const LeadWidget: React.FC<LeadWidgetProps> = ({
 			const result = await response.json()
 
 			if (result.status === 'OK') {
+				reachGoal('lead_form_sent')
 				setMsg('Успешно! Перенаправляем...')
 				setMsgType('ok')
 				window.setTimeout(() => {

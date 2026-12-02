@@ -1,11 +1,16 @@
 import Head from 'next/head'
 import Script from 'next/script'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { YMInitializer } from 'react-yandex-metrika'
+
+import { initLinkGoalTracking } from '../../utils/metrika'
 
 type HeaderScriptsProps = {}
 
 const HeaderScripts: React.FC<HeaderScriptsProps> = () => {
+	// Один обработчик на весь сайт: клики по tel:, WhatsApp, Telegram и mailto: уходят целями в Метрику
+	useEffect(() => initLinkGoalTracking(), [])
+
 	return (
 		<>
 			<Head>

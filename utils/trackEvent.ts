@@ -1,20 +1,12 @@
-import ym from "react-yandex-metrika";
-import ReactGA from "react-ga";
-
-ReactGA.initialize("UA-59967703-20");
+import ym from 'react-yandex-metrika'
 
 const trackEvent = (event: string) => {
-  ym("reachGoal", event);
-  ReactGA.event({
-    category: "lead",
-    action: event,
-  });
-};
+	ym('reachGoal', event)
+}
 
 const trackPage = (path: string) => {
-  ym("hit", path);
-  ReactGA.pageview(path);
-};
+	ym('hit', path)
+}
 
-export default trackEvent;
-export { trackPage };
+export default trackEvent
+export { trackPage }

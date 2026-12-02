@@ -1,14 +1,16 @@
 import JsonLd from '../../../components/seo/JsonLd'
 import { Box, Checkbox, FormControlLabel, FormGroup, MenuItem, TextField, Typography } from '@mui/material'
 import { NextPage } from 'next'
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 
 import Hero from '../../../components/hero/hero'
 import PageHeader from '../../../components/pageHeader/pageHeader'
 import PageTitle from '../../../components/pageTitle/pageTitle'
 
+import { reachGoal } from '../../../utils/metrika'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 type ArticlePageProps = {}
 
@@ -32,6 +34,13 @@ const faqItems = [
 ]
 
 const ArticlePage: NextPage<ArticlePageProps> = () => {
+	// Цель calc_used: один раз за просмотр страницы, когда посетитель меняет данные и получает новый расчёт
+	const calcUsedSent = useRef<boolean>(false)
+	const markCalcUsed = () => {
+		if (calcUsedSent.current) return
+		calcUsedSent.current = true
+		reachGoal('calc_used')
+	}
 	const [area, setArea] = useState<number>(16)
 	const [ceilingHeight, setCeilingHeight] = useState<number>(2.7)
 	const [heatLossFactors, setHeatLossFactors] = useState({
@@ -65,6 +74,7 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 	const pageImage = 'https://arboniashop.ru/images/articles/2180-4.jpeg'
 
 	const handleFactorChange = (key: keyof typeof heatLossFactors) => (event: React.ChangeEvent<HTMLInputElement>) => {
+		markCalcUsed()
 		setHeatLossFactors((prev) => ({ ...prev, [key]: event.target.checked }))
 	}
 
@@ -157,7 +167,7 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 						}}
 					>
 						<TextField select label='Температурный режим' value={deltaT}
-							onChange={e => setDeltaT(Number(e.target.value) as 50 | 60)} size='small'>
+							onChange={e => { markCalcUsed(); setDeltaT(Number(e.target.value) as 50 | 60) }} size='small'>
 							<MenuItem value={50}>75/65/20 — ΔT=50 °C</MenuItem>
 							<MenuItem value={60}>85/75/20 — ΔT=60 °C</MenuItem>
 						</TextField>
@@ -165,7 +175,7 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 							label='Площадь, м²'
 							type='number'
 							value={area}
-							onChange={(e) => setArea(Math.max(1, Number(e.target.value) || 1))}
+							onChange={(e) => { markCalcUsed(); setArea(Math.max(1, Number(e.target.value) || 1)) }}
 							slotProps={{ htmlInput: { min: 1, step: 0.1 } }}
 							size='small'
 							sx={{
@@ -177,7 +187,7 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 							label='Высота потолков, м'
 							type='number'
 							value={ceilingHeight}
-							onChange={(e) => setCeilingHeight(Math.max(2, Number(e.target.value) || 2))}
+							onChange={(e) => { markCalcUsed(); setCeilingHeight(Math.max(2, Number(e.target.value) || 2)) }}
 							slotProps={{ htmlInput: { min: 2, step: 0.1 } }}
 							size='small'
 							sx={{
@@ -334,8 +344,4 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 
 export default ArticlePage
 
-export async function getStaticProps() {
-	return {
-		props: {},
-	}
-}
+export const getStaticProps = getArticleStaticProps('arbonia-2180-po-ploshadi')

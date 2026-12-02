@@ -24,9 +24,10 @@ type ModelMainSectionProps = {
 	color: ColorOrigin
 	connection: ConnectionOrigin
 	sectionQnty: number
+	showConsolesNote?: boolean
 }
 
-const RadiatorInfo: React.FC<ModelMainSectionProps> = ({ model, color, connection, sectionQnty }) => {
+const RadiatorInfo: React.FC<ModelMainSectionProps> = ({ model, color, connection, sectionQnty, showConsolesNote = false }) => {
 	const imagePrimaryPath = global.imagesModelPath + model.imagePrimary
 	const { rateEuro, isFetching } = useContext(CurrencyContext)
 
@@ -151,6 +152,12 @@ const RadiatorInfo: React.FC<ModelMainSectionProps> = ({ model, color, connectio
 									{oldPriceString} руб
 								</Typography>
 							</Box>
+
+							{showConsolesNote && (
+								<Typography sx={{ ...styles.smallTextThin, marginTop: '8px' }}>
+									Кронштейны в цену не входят, в корзине они добавляются отдельной строкой.
+								</Typography>
+							)}
 
 							<Box sx={{
                                 marginTop: '10px'

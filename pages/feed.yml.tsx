@@ -5,7 +5,7 @@ import getColorsData from '../api_utils/getColorsData'
 import getConnectionsData from '../api_utils/getConnectionsData'
 import getModelsData from '../api_utils/getModelsData'
 import calcRadiatorCost from '../utils/calcRadiatorCost'
-import getRadiatorData from '../utils/getRadiatorData'
+import getRadiatorData, { getOldPrice } from '../utils/getRadiatorData'
 
 import { ColorOrigin } from '../models/colorOrigin.model'
 import { ConnectionOrigin } from '../models/connectionOrigin.model'
@@ -75,7 +75,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 								sectionQnty: +sectionQnty,
 								price: price.noConsole,
 							})
-							const colorGen = color.id === '9016' ? 'Белый' : color.id === '7016' ? 'Серый' : 'Антрацит металлик'
+							const colorGen = color.id === '9016' ? 'Белый' : color.id === '7016' ? 'Серый' : color.id === '9005' ? 'Чёрный' : 'Антрацит металлик'
 
 							content += `<offer id="${offerId}">`
 
@@ -87,7 +87,9 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 							content += `<name>${title}</name>`
 							content += `<url>${path}</url>`
 							content += `<price>${price.noConsole}</price>`
+							content += `<oldprice>${getOldPrice(price.noConsole)}</oldprice>`
 							content += `<picture>${imagePrimaryPath}</picture>`
+							content += `<sales_notes>Кронштейны отдельно. Доставка по России</sales_notes>`
 							content += `<description><![CDATA[<p>${model.description}</p>]]></description>`
 
 							content += `<param name="Цвет">${color.name}</param>`
@@ -96,7 +98,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
 							content += `<param name="Число секций">${sectionQnty}</param>`
 							content += `<param name="Максимальное рабочее давление" unit="бар">10</param>`
 							content += `<param name="Высота" unit="мм">${model.height}</param>`
-							content += `<param name="Глбина" unit="мм">${model.width}</param>`
+							content += `<param name="Глубина" unit="мм">${model.width}</param>`
 							content += `<param name="Длина" unit="мм">${lengthString}</param>`
 							content += `<param name="Мощность (75/65/20)" unit="Вт">${dt50String}</param>`
 							content += `<param name="Мощность (90/70/20)" unit="Вт">${dt60String}</param>`

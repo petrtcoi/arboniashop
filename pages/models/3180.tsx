@@ -1,5 +1,5 @@
 import ProductMetadata from '../../components/seo/ProductMetadata'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildFromTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import { Box, Grid, Typography } from '@mui/material'
 import Link from 'next/link'
 import React, { useRef } from 'react'
@@ -39,7 +39,7 @@ const Model3180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 	const model = models.find(model => model.id === '3180')
 	if (!model) return null
 
-	const priceFrom = getStockPriceFrom({ models, colors, connections, familyCodes: ['3180'] })
+	const offer = getStockOfferFrom({ models, colors, connections, familyCodes: ['3180'] })
 	return (
         <Box
 			itemScope
@@ -59,8 +59,8 @@ const Model3180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 				content='Сталь'
 			/>
             <PageHeader
-				title={priceFrom ? `Arbonia 3180 — вертикальный трёхтрубчатый радиатор 180 см: цена от ${formatPriceFrom(priceFrom)}` : 'Arbonia 3180 — вертикальный трёхтрубчатый радиатор 180 см: цены и наличие'}
-				description='Вертикальные радиаторы Arbonia 3180 в наличии (3-трубчатые). Большой выбор моделей. 🛡️ Официальная гарантия 10 лет. 🚚 Доставка в любой город России.'
+				title={offer ? buildFromTitle('Arbonia (Арбония) 3180', 'вертикальный трёхтрубчатый радиатор 180 см', 'вертикальный радиатор 180 см', offer) : 'Arbonia (Арбония) 3180 — вертикальный трёхтрубчатый радиатор 180 см: цены и наличие'}
+				description='Вертикальные радиаторы Arbonia 3180 в наличии (3-трубчатые). Большой выбор моделей. Официальная гарантия 10 лет. Доставка в любой город России.'
 			/>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}

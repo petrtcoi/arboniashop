@@ -25,6 +25,8 @@ import global from '../../../variables/global'
 
 import * as styles from '../../../styles/styles'
 
+import { buildSectionPageMeta, isIndexableSectionModel } from '../../../utils/sectionPages'
+
 type RadiatorProps = {
 	model: ModelOrigin
 	color: ColorOrigin
@@ -40,13 +42,20 @@ const Radiator: NextPage<RadiatorProps> = ({ model, color, connection, sectionQn
 
 	const radiatorTitle = `Радиатор Arbonia ${model.nameShort}-${sectionQnty}, ${color.nameShort}, ${connection.nameShort}`
 
+	// Серии 2180 и 3180 открыты для индексации, остальные — noindex с каноникалом на страницу модели
+	const indexable = isIndexableSectionModel(model.id)
+	const meta = indexable ? buildSectionPageMeta({ model, color, connection, sectionQnty }) : null
+	const canonicalUrl = indexable
+		? `https://arboniashop.ru/models/${model.id}/${sectionQnty}`
+		: `https://arboniashop.ru/models/${model.id}`
+
 	return (
         <Box
 			itemScope
 			itemType='https://schema.org/IndividualProduct'
 		>
             <ProductMetadata description={`${radiatorTitle}: ${sectionQnty} секций, высота ${model.height} мм, глубина ${model.width} мм.`} sku={`${model.id}-${sectionQnty}`} />
-            <Head><link key='canonical' rel='canonical' href={`https://arboniashop.ru/models/${model.id}`} /></Head>
+            <Head><link key='canonical' rel='canonical' href={canonicalUrl} /></Head>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}
 				subheader={'Доставка со складов в Москве и Санкт-Петербурге'}
@@ -157,13 +166,21 @@ const Radiator: NextPage<RadiatorProps> = ({ model, color, connection, sectionQn
 				)}
 				{/* Shit code end */}
 				<PageHeader
-					title={`Радиатор Arbonia ${model.nameShort}-${sectionQnty} ${color.nameShort} ${connection.nameShort} — цена и мощность`}
-					description={`Arbonia ${model.nameShort}-${sectionQnty}, ${model.nameShort[0]}-трубчатая модель, ${
-						color.nameShort
-					}, ${connection.nameShort}, ${model.height}x${model.width}x${
-						parseInt(model.lengthSection) * sectionQnty + 26
-					} мм. ${parseInt(model.dt60) * sectionQnty} Вт (при ΔT=60 °C). Цена, наличие и гарантия 10 лет.`}
-					noindex
+					title={
+						meta
+							? meta.title
+							: `Радиатор Arbonia ${model.nameShort}-${sectionQnty} ${color.nameShort} ${connection.nameShort} — цена и мощность`
+					}
+					description={
+						meta
+							? meta.description
+							: `Arbonia ${model.nameShort}-${sectionQnty}, ${model.nameShort[0]}-трубчатая модель, ${
+									color.nameShort
+								}, ${connection.nameShort}, ${model.height}x${model.width}x${
+									parseInt(model.lengthSection) * sectionQnty + 26
+								} мм. ${parseInt(model.dt60) * sectionQnty} Вт (при ΔT=60 °C). Цена, наличие и гарантия 10 лет.`
+					}
+					noindex={!indexable}
 				/>
 				<Box
                     sx={{
@@ -179,7 +196,7 @@ const Radiator: NextPage<RadiatorProps> = ({ model, color, connection, sectionQn
                             textAlign: 'center'
                         }}
 					>
-						{radiatorTitle}
+						{meta ? meta.h1 : radiatorTitle}
 					</Typography>
 				</Box>
 				<RadiatorInfo
@@ -187,6 +204,7 @@ const Radiator: NextPage<RadiatorProps> = ({ model, color, connection, sectionQn
 					color={color}
 					connection={connection}
 					sectionQnty={sectionQnty}
+					showConsolesNote={indexable}
 				/>
 				<Box sx={{
                     marginTop: '40px'

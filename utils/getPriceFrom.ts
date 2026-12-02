@@ -16,38 +16,79 @@ function stockSections(model: ModelOrigin): number[] {
 		.filter(item => Number.isFinite(item) && item > 0)
 }
 
-/** Цена складского исполнения при минимальном складском числе секций — как первая строка таблицы ModelBlock. */
-export function getStockModelPrice(model: ModelOrigin, colors: ColorOrigin[], connections: ConnectionOrigin[]): number | null {
+/** Складское исполнение с минимальным числом секций: цена и число секций — как первая строка таблицы ModelBlock. */
+export type StockOffer = { price: number; sections: number }
+
+export function getStockModelOffer(model: ModelOrigin, colors: ColorOrigin[], connections: ConnectionOrigin[]): StockOffer | null {
 	const color = colors.find(item => item.id === model.color)
 	const connection = connections.find(item => item.id === model.connection)
 	const sections = stockSections(model)
 	if (!color || !connection || sections.length === 0) return null
-	const price = calcRadiatorCost({ model, color, connection, sectionQnty: Math.min(...sections), currencyRate: PRICE_RATE }).price.noConsole
-	return Number.isFinite(price) && price > 0 ? price : null
+	const minSections = Math.min(...sections)
+	const price = calcRadiatorCost({ model, color, connection, sectionQnty: minSections, currencyRate: PRICE_RATE }).price.noConsole
+	return Number.isFinite(price) && price > 0 ? { price, sections: minSections } : null
 }
 
-/** Минимальная цена среди складских исполнений: по списку id или по коду серии (`2050` → `2050-*`). */
-export function getStockPriceFrom({
-	models,
-	colors,
-	connections,
-	ids,
-	familyCodes,
-}: {
+/** Цена складского исполнения при минимальном складском числе секций. */
+export function getStockModelPrice(model: ModelOrigin, colors: ColorOrigin[], connections: ConnectionOrigin[]): number | null {
+	return getStockModelOffer(model, colors, connections)?.price ?? null
+}
+
+type StockSelection = {
 	models: ModelOrigin[]
 	colors: ColorOrigin[]
 	connections: ConnectionOrigin[]
 	ids?: string[]
 	familyCodes?: string[]
-}): number | null {
+}
+
+/** Минимальная цена среди складских исполнений и число секций именно этой позиции: по списку id или по коду серии (`2050` → `2050-*`). */
+export function getStockOfferFrom({ models, colors, connections, ids, familyCodes }: StockSelection): StockOffer | null {
 	const selected = models.filter(model =>
 		model.inStock === 'true' &&
 		((ids && ids.includes(model.id)) || (familyCodes && familyCodes.some(code => model.id.startsWith(`${code}-`)))),
 	)
-	const prices = selected.map(model => getStockModelPrice(model, colors, connections)).filter((p): p is number => p !== null)
-	return prices.length ? Math.min(...prices) : null
+	let best: StockOffer | null = null
+	for (const model of selected) {
+		const offer = getStockModelOffer(model, colors, connections)
+		if (offer && (best === null || offer.price < best.price)) best = offer
+	}
+	return best
+}
+
+/** Минимальная цена среди складских исполнений: по списку id или по коду серии (`2050` → `2050-*`). */
+export function getStockPriceFrom(selection: StockSelection): number | null {
+	return getStockOfferFrom(selection)?.price ?? null
 }
 
 export function formatPriceFrom(value: number) {
 	return `${formatPrice(value)} ₽`
+}
+
+/** «секцию» / «секции» / «секций» для числа. */
+export function pluralSections(count: number): string {
+	const mod10 = count % 10
+	const mod100 = count % 100
+	if (mod10 === 1 && mod100 !== 11) return 'секцию'
+	if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'секции'
+	return 'секций'
+}
+
+/** «от 14 247 ₽ за 4 секции» */
+export function formatOfferFrom(offer: StockOffer): string {
+	return `от ${formatPriceFrom(offer.price)} за ${offer.sections} ${pluralSections(offer.sections)}`
+}
+
+const TITLE_MAX_LENGTH = 85
+
+/** Заголовок «<префикс> — <описание>: от N ₽ за M секций»; если длиннее ~85 знаков, берёт короткое описание. */
+export function buildFromTitle(prefix: string, middle: string, shortMiddle: string, offer: StockOffer): string {
+	const tail = formatOfferFrom(offer)
+	const full = `${prefix} — ${middle}: ${tail}`
+	return full.length <= TITLE_MAX_LENGTH ? full : `${prefix} — ${shortMiddle}: ${tail}`
+}
+
+/** Заголовок каталожной страницы: «<название> — от N ₽ за M секций». */
+export function buildCatalogTitle(base: string, offer: StockOffer): string {
+	return `${base} — ${formatOfferFrom(offer)}`
 }

@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from '@mui/material'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildCatalogTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import Head from 'next/head'
 import Script from 'next/script'
 import React from 'react'
@@ -49,7 +49,7 @@ const cellStyle: React.CSSProperties = { border: '1px solid #dddddd', padding: '
 
 const SetLowModel: React.FC<SetComponentProps> = ({ models, colors, connections }) => {
 	// Цена «от» — минимальная цена складских исполнений, показанных в подборке (первая строка таблиц ModelBlock).
-	const priceFrom = getStockPriceFrom({ models, colors, connections, ids: ['2030-9016-12', '3030-9016-12', '3030-9016-69tvv', '3037-9016-12', '3037-9016-69tvv'] })
+	const offer = getStockOfferFrom({ models, colors, connections, ids: ['2030-9016-12', '3030-9016-12', '3030-9016-69tvv', '3037-9016-12', '3037-9016-69tvv'] })
 	const white = colors.find(item => item.id === '9016') || colors[0]
 	const side = connections.find(item => item.id === '12') || connections[0]
 	const bottom = connections.find(item => item.id === '69tvv') || connections[0]
@@ -59,7 +59,7 @@ const SetLowModel: React.FC<SetComponentProps> = ({ models, colors, connections 
             <Head><link key='canonical' rel='canonical' href='https://arboniashop.ru/catalog/low-models' /></Head>
             <Script id='low-radiators-faq-jsonld' type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
             <PageHeader
-				title={priceFrom ? `Низкие радиаторы Arbonia 30–37 см — цены от ${formatPriceFrom(priceFrom)}` : 'Низкие радиаторы Arbonia 30–37 см — цены, размеры и наличие'}
+				title={offer ? buildCatalogTitle('Низкие радиаторы Arbonia 30–37 см', offer) : 'Низкие радиаторы Arbonia 30–37 см — цены, размеры и наличие'}
 				description='Низкие трубчатые радиаторы Arbonia 2030, 3030 и 3037 высотой 30–37 см: цены, мощность, боковое и нижнее подключение. Для низких подоконников и панорамных окон.'
 			/>
             <Hero

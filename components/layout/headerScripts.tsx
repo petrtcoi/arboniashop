@@ -1,11 +1,16 @@
 import Head from 'next/head'
 import Script from 'next/script'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { YMInitializer } from 'react-yandex-metrika'
+
+import { initLinkGoalTracking } from '../../utils/metrika'
 
 type HeaderScriptsProps = {}
 
 const HeaderScripts: React.FC<HeaderScriptsProps> = () => {
+	// Один обработчик на весь сайт: клики по tel:, WhatsApp, Telegram и mailto: уходят целями в Метрику
+	useEffect(() => initLinkGoalTracking(), [])
+
 	return (
 		<>
 			<Head>
@@ -57,11 +62,10 @@ const HeaderScripts: React.FC<HeaderScriptsProps> = () => {
 
 			<Script
 				id='amo-social-button'
+				strategy='afterInteractive'
 				dangerouslySetInnerHTML={{
 					__html: `
-            setTimeout(function() {
-              ((function(a,m,o,c,r,m){a[m]={id:"414362",hash:"509187c68d29450273b17f2ae6d4210ac5056e7f2da3ada5c8110e45083e4c12",locale:"ru",inline:false,setMeta:function(p){this.params=(this.params||[]).concat([p])}};a[o]=a[o]||function(){(a[o].q=a[o].q||[]).push(arguments)};var d=a.document,s=d.createElement('script');s.async=true;s.id=m+'_script';s.src='https://gso.amocrm.ru/js/button.js';d.head&&d.head.appendChild(s)}(window,0,'amoSocialButton',0,0,'amo_social_button')))
-            }, 1000);
+            (function(a,m,o){if(a[m]||document.getElementById(m+'_script'))return;a[m]={id:"414362",hash:"509187c68d29450273b17f2ae6d4210ac5056e7f2da3ada5c8110e45083e4c12",locale:"ru",inline:false,setMeta:function(p){this.params=(this.params||[]).concat([p])}};a[o]=a[o]||function(){(a[o].q=a[o].q||[]).push(arguments)};var d=a.document,s=d.createElement('script');s.async=true;s.id=m+'_script';s.src='https://gso.amocrm.ru/js/button.js';d.head&&d.head.appendChild(s)})(window,'amo_social_button','amoSocialButton');
           `,
 				}}
 			/>

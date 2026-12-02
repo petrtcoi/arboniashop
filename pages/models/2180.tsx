@@ -1,5 +1,5 @@
 import ProductMetadata from '../../components/seo/ProductMetadata'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildFromTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import { Box, Grid, Typography } from '@mui/material'
 import Link from 'next/link'
 import React, { useRef } from 'react'
@@ -39,7 +39,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 	const model = models.find(model => model.id === '2180')
 	if (!model) return null
 
-	const priceFrom = getStockPriceFrom({ models, colors, connections, familyCodes: ['2180'] })
+	const offer = getStockOfferFrom({ models, colors, connections, familyCodes: ['2180'] })
 	return (
         <Box
 			itemScope
@@ -59,8 +59,8 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 				content='Сталь'
 			/>
             <PageHeader
-				title={priceFrom ? `Arbonia 2180 — вертикальный радиатор 180 см: цена от ${formatPriceFrom(priceFrom)}` : 'Arbonia 2180 — вертикальный радиатор 180 см: цены и наличие'}
-				description='Вертикальные радиаторы Arbonia 2180 в наличии (2-трубчатые). Большой выбор моделей. 🛡️ Официальная гарантия 10 лет. 🚚 Доставка в любой город России.'
+				title={offer ? buildFromTitle('Arbonia (Арбония) 2180', 'вертикальный радиатор 180 см', 'вертикальный радиатор 180 см', offer) : 'Arbonia (Арбония) 2180 — вертикальный радиатор 180 см: цены и наличие'}
+				description='Вертикальные радиаторы Arbonia 2180 в наличии (2-трубчатые). Большой выбор моделей. Официальная гарантия 10 лет. Доставка в любой город России.'
 			/>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}
@@ -567,7 +567,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 						<li>
 							<a
 								style={{ textDecoration: 'none' }}
-								href='/radiators/2180-04'
+								href='/models/2180-9016-12/4'
 							>
 								<Typography sx={{ ...styles.smallTextRedLink, cursor: 'pointer' }}>
 									Радиаторы Arbonia 2180 04 секции
@@ -577,7 +577,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 						<li>
 							<a
 								style={{ textDecoration: 'none' }}
-								href='/radiators/2180-06'
+								href='/models/2180-9016-12/6'
 							>
 								<Typography sx={{ ...styles.smallTextRedLink, cursor: 'pointer' }}>
 									РадиаторыArbonia 2180 06 секций
@@ -587,7 +587,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 						<li>
 							<a
 								style={{ textDecoration: 'none' }}
-								href='/radiators/2180-08'
+								href='/models/2180-9016-12/8'
 							>
 								<Typography sx={{ ...styles.smallTextRedLink, cursor: 'pointer' }}>
 									Радиаторы Arbonia 2180 08 секций
@@ -597,7 +597,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 						<li>
 							<a
 								style={{ textDecoration: 'none' }}
-								href='/radiators/2180-10'
+								href='/models/2180-9016-12/10'
 							>
 								<Typography sx={{ ...styles.smallTextRedLink, cursor: 'pointer' }}>
 									Радиаторы Arbonia 2180 10 секций
@@ -607,7 +607,7 @@ const Model2180: React.FC<SetComponentProps> = ({ models, colors, connections }:
 						<li>
 							<a
 								style={{ textDecoration: 'none' }}
-								href='/radiators/2180-12'
+								href='/models/2180-9016-12/12'
 							>
 								<Typography sx={{ ...styles.smallTextRedLink, cursor: 'pointer' }}>
 									Радиаторы Arbonia 2180 12 секций

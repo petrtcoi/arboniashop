@@ -9,6 +9,7 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
 import tableStyle from './index.module.css'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const ArboniaHeightComparisonPage: NextPage = () => {
 	return (
@@ -324,3 +325,5 @@ const ArboniaHeightComparisonPage: NextPage = () => {
 }
 
 export default ArboniaHeightComparisonPage
+
+export const getStaticProps = getArticleStaticProps('arbonia-3050-ili-3057-kakuyu-vysotu-vybrat')

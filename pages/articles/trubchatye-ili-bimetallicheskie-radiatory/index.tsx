@@ -9,6 +9,7 @@ import PageHeader from '../../../components/pageHeader/pageHeader'
 import PageTitle from '../../../components/pageTitle/pageTitle'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const faqItems = [
 	{
@@ -427,3 +428,5 @@ const ArticlePage: NextPage = () => {
 }
 
 export default ArticlePage
+
+export const getStaticProps = getArticleStaticProps('trubchatye-ili-bimetallicheskie-radiatory')

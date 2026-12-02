@@ -62,7 +62,14 @@ const WhyMouseLite: React.FC<WhyMouseLiteProps> = () => {
 							<li>Большой выбор моделей в наличии</li>
 							<li>Заказные радиаторы по индивидуальным требованиям</li>
 							<li>Работаем как с физическими, так и юридическими лицами</li>
-							<li>Сотрудничаем с дизайнерами и строителями</li>
+							<li>
+								<a
+									href='/partners'
+									style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+								>
+									Сотрудничаем с дизайнерами и строителями
+								</a>
+							</li>
 						</ul>
 					</Box>
 				</Grid>

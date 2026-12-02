@@ -1,5 +1,5 @@
 import { Box, Grid, Typography } from '@mui/material'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildCatalogTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import Head from 'next/head'
 import React, { useRef } from 'react'
 
@@ -28,7 +28,7 @@ type Props = {
 
 const SetRAL9016Model: React.FC<SetComponentProps> = ({ models, colors, connections }: Props) => {
 	// Цена «от» — минимальная цена складских исполнений, показанных в подборке (первая строка таблиц ModelBlock).
-	const priceFrom = getStockPriceFrom({ models, colors, connections, ids: ['2030-9016-12', '2050-9016-12', '2050-9016-69tvv', '2057-9016-12', '2057-9016-69tvv', '2180-9016-12', '2180-9016-69tvv', '3030-9016-12', '3030-9016-69tvv', '3037-9016-12', '3037-9016-69tvv', '3050-9016-12', '3050-9016-69tvv', '3057-9016-12', '3057-9016-69tvv', '3180-9016-12', '3180-9016-69tvv'] })
+	const offer = getStockOfferFrom({ models, colors, connections, ids: ['2030-9016-12', '2050-9016-12', '2050-9016-69tvv', '2057-9016-12', '2057-9016-69tvv', '2180-9016-12', '2180-9016-69tvv', '3030-9016-12', '3030-9016-69tvv', '3037-9016-12', '3037-9016-69tvv', '3050-9016-12', '3050-9016-69tvv', '3057-9016-12', '3057-9016-69tvv', '3180-9016-12', '3180-9016-69tvv'] })
 	const refUnder40 = useRef<HTMLElement>(null)
 	const refAbout50 = useRef<HTMLElement>(null)
 	const refHigh = useRef<HTMLElement>(null)
@@ -37,7 +37,7 @@ const SetRAL9016Model: React.FC<SetComponentProps> = ({ models, colors, connecti
         <Box>
             <Head><link key='canonical' rel='canonical' href='https://arboniashop.ru/catalog/ral9016' /></Head>
             <PageHeader
-				title={priceFrom ? `Белые радиаторы Arbonia RAL 9016 в наличии — цены от ${formatPriceFrom(priceFrom)}` : 'Радиаторы Arbonia RAL 9016 — купить белые модели в наличии'}
+				title={offer ? buildCatalogTitle('Белые радиаторы Arbonia RAL 9016 в наличии', offer) : 'Радиаторы Arbonia RAL 9016 — купить белые модели в наличии'}
 				description='Белые трубчатые радиаторы Arbonia RAL 9016: низкие, стандартные и вертикальные модели, боковое и нижнее подключение. Цены, размеры, наличие, гарантия 10 лет и доставка по России.'
 			/>
             <Hero

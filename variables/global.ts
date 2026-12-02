@@ -11,6 +11,7 @@ const global: { [key: string]: any } = {
 		['О магазине', '/about'],
 		['Покраска', '/coloring'],
 		['Доставка и оплата', '/delivery'],
+		['Контакты', '/contacts'],
 		['Сделать запрос', '/request'],
 		['Статьи', '/articles'],
 		['Новости', '/news'],

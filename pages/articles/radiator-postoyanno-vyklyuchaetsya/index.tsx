@@ -9,6 +9,8 @@ import { NextPage } from 'next/types'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
 import tableStyle from './index.module.css'
+import { ArticleStripCompactSlot } from '../../../components/articles/ArticleProductStrip'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 type ArticlePageProps = {}
 
@@ -119,6 +121,8 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 						<div className='ctaButton'>Запросить консультацию →</div>
 					</a>
 				</div>
+
+				<ArticleStripCompactSlot />
 
 				<h2 style={{ marginTop: '40px' }}>🔥 Почему радиатор выключается: логика процесса</h2>
 				<p>
@@ -445,8 +449,4 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 
 export default ArticlePage
 
-export async function getStaticProps() {
-	return {
-		props: {},
-	}
-}
+export const getStaticProps = getArticleStaticProps('radiator-postoyanno-vyklyuchaetsya')

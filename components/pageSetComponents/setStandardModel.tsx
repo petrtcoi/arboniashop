@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Typography } from '@mui/material'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildCatalogTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import Head from 'next/head'
 import Script from 'next/script'
 import React from 'react'
@@ -132,7 +132,7 @@ const faqJsonLd = {
 
 const SetStandardModel: React.FC<SetComponentProps> = ({ models, colors, connections }) => {
 	// Цена «от» — минимальная цена складских исполнений, показанных в подборке (первая строка таблиц ModelBlock).
-	const priceFrom = getStockPriceFrom({ models, colors, connections, ids: ['2050-9016-12', '2050-9016-69tvv', '2057-9016-12', '2057-9016-69tvv', '3050-9016-12', '3050-9016-69tvv', '3057-9016-12', '3057-9016-69tvv'] })
+	const offer = getStockOfferFrom({ models, colors, connections, ids: ['2050-9016-12', '2050-9016-69tvv', '2057-9016-12', '2057-9016-69tvv', '3050-9016-12', '3050-9016-69tvv', '3057-9016-12', '3057-9016-69tvv'] })
 	const color9016 = colors.find(x => x.id === '9016') || colors[0]
 	const lateralConnection = connections.find(x => x.id === '12') || connections[0]
 	const bottomConnection = connections.find(x => x.id === '69tvv') || connections[0]
@@ -146,7 +146,7 @@ const SetStandardModel: React.FC<SetComponentProps> = ({ models, colors, connect
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
 			/>
             <PageHeader
-				title={priceFrom ? `Радиаторы Arbonia под окно 50–57 см: 2050, 2057, 3050, 3057 — цены от ${formatPriceFrom(priceFrom)}` : 'Стандартные радиаторы Arbonia под окно 50–57 см — 2050, 2057, 3050, 3057'}
+				title={offer ? buildCatalogTitle('Радиаторы Arbonia под окно 50–57 см', offer) : 'Стандартные радиаторы Arbonia под окно 50–57 см — 2050, 2057, 3050, 3057'}
 				description='Стандартные трубчатые радиаторы Arbonia под окно: модели 2050, 2057, 3050 и 3057 высотой 50–57 см. Подбор для замены старых батарей, бокового или нижнего подключения, расчёт секций и цены.'
 			/>
             <Hero

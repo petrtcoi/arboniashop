@@ -124,6 +124,21 @@ const Footer: NextComponentType<FooterProps> = () => {
 								<br />
 							</Box>
 						))}
+						<Box key={'partners'}>
+							<a
+								style={{ ...footerTextButton, textDecoration: 'none' }}
+								href='/partners'
+							>
+								<Typography
+									sx={footerTextButton}
+									component='span'
+								>
+									Дизайнерам и прорабам
+								</Typography>
+							</a>
+
+							<br />
+						</Box>
 						<Box key={'faq'}>
 							<a
 								style={{ ...footerTextButton, textDecoration: 'none' }}

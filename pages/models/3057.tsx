@@ -1,5 +1,5 @@
 import ProductMetadata from '../../components/seo/ProductMetadata'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildFromTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import Link from 'next/link'
 import React, { useRef } from 'react'
 
@@ -39,7 +39,7 @@ const Model3057: React.FC<SetComponentProps> = ({ models, colors, connections }:
 	const model = models.find(model => model.id === '3057')
 	if (!model) return null
 
-	const priceFrom = getStockPriceFrom({ models, colors, connections, familyCodes: ['3057'] })
+	const offer = getStockOfferFrom({ models, colors, connections, familyCodes: ['3057'] })
 	return (
         <Box
 			itemScope
@@ -59,8 +59,8 @@ const Model3057: React.FC<SetComponentProps> = ({ models, colors, connections }:
 				content='Сталь'
 			/>
             <PageHeader
-				title={priceFrom ? `Arbonia 3057 — радиатор 57 см, межосевое 500 мм: цена от ${formatPriceFrom(priceFrom)}` : 'Arbonia 3057 — радиатор 57 см, межосевое 500 мм: цены и наличие'}
-				description='Трехтрубчатые радиаторы Arbonia 3057 в наличии (высота 57 см). 📦 Склады в Мск и СПб. 🛡️ Официальная гарантия 10 лет. 🚚 Доставка по России.'
+				title={offer ? buildFromTitle('Arbonia (Арбония) 3057', 'радиатор 57 см, межосевое 500 мм', 'радиатор 57 см', offer) : 'Arbonia (Арбония) 3057 — радиатор 57 см, межосевое 500 мм: цены и наличие'}
+				description='Трехтрубчатые радиаторы Arbonia 3057 в наличии (высота 57 см). Склады в Мск и СПб. Официальная гарантия 10 лет. Доставка по России.'
 			/>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}

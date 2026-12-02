@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from '@mui/material'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildCatalogTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import Head from 'next/head'
 import React from 'react'
 
@@ -16,12 +16,12 @@ import global from '../../variables/global'
 
 const SetHighModel: React.FC<SetComponentProps> = ({ models, colors, connections }) => {
 	// Цена «от» — минимальная цена складских исполнений, показанных в подборке (первая строка таблиц ModelBlock).
-	const priceFrom = getStockPriceFrom({ models, colors, connections, ids: ['2180-7016-12', '2180-7016-69tvv', '2180-9016-12', '2180-9016-69tvv', '2180-sf3-12', '2180-sf3-69tvv', '3180-7016-12', '3180-7016-69tvv', '3180-9016-12', '3180-9016-69tvv', '3180-sf3-12', '3180-sf3-69tvv'] })
+	const offer = getStockOfferFrom({ models, colors, connections, ids: ['2180-7016-12', '2180-7016-69tvv', '2180-9016-12', '2180-9016-69tvv', '2180-sf3-12', '2180-sf3-69tvv', '3180-7016-12', '3180-7016-69tvv', '3180-9016-12', '3180-9016-69tvv', '3180-sf3-12', '3180-sf3-69tvv'] })
 	return (
         <Box>
             <Head><link key='canonical' rel='canonical' href='https://arboniashop.ru/catalog/high-models' /></Head>
             <PageHeader
-				title={priceFrom ? `Вертикальные радиаторы Arbonia 2180 и 3180 — цены от ${formatPriceFrom(priceFrom)}` : 'Вертикальные радиаторы Arbonia — купить модели 2180 и 3180'}
+				title={offer ? buildCatalogTitle('Вертикальные радиаторы Arbonia 2180 и 3180', offer) : 'Вертикальные радиаторы Arbonia — купить модели 2180 и 3180'}
 				description='Вертикальные трубчатые радиаторы Arbonia 2180 и 3180 высотой 180 см: цены, размеры, мощность, цвета, боковое и нижнее подключение. В наличии, гарантия 10 лет, доставка по России.'
 			/>
             <Hero

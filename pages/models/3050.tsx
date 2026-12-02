@@ -1,5 +1,5 @@
 import ProductMetadata from '../../components/seo/ProductMetadata'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildFromTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import { Box, Grid, Typography } from '@mui/material'
 import Link from 'next/link'
 import React, { useRef } from 'react'
@@ -38,7 +38,7 @@ const Model3050: React.FC<SetComponentProps> = ({ models, colors, connections }:
 	const model = models.find(model => model.id === '3050')
 	if (!model) return null
 
-	const priceFrom = getStockPriceFrom({ models, colors, connections, familyCodes: ['3050'] })
+	const offer = getStockOfferFrom({ models, colors, connections, familyCodes: ['3050'] })
 	return (
         <Box
 			itemScope
@@ -58,8 +58,8 @@ const Model3050: React.FC<SetComponentProps> = ({ models, colors, connections }:
 				content='Сталь'
 			/>
             <PageHeader
-				title={priceFrom ? `Arbonia 3050 — трёхтрубчатый радиатор 50 см: цена от ${formatPriceFrom(priceFrom)}` : 'Arbonia 3050 — трёхтрубчатый радиатор 50 см: цены и наличие'}
-				description='Трехтрубчатые радиаторы Arbonia 3050 в наличии (высота 50 см). 📦 Склады в Мск и СПб. 🛡️ Официальная гарантия 10 лет. 🚚 Доставка по России.'
+				title={offer ? buildFromTitle('Arbonia (Арбония) 3050', 'трёхтрубчатый радиатор 50 см', 'радиатор 50 см', offer) : 'Arbonia (Арбония) 3050 — трёхтрубчатый радиатор 50 см: цены и наличие'}
+				description='Трехтрубчатые радиаторы Arbonia 3050 в наличии (высота 50 см). Склады в Мск и СПб. Официальная гарантия 10 лет. Доставка по России.'
 			/>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}

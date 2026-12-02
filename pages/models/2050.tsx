@@ -1,5 +1,5 @@
 import ProductMetadata from '../../components/seo/ProductMetadata'
-import { formatPriceFrom, getStockPriceFrom } from '../../utils/getPriceFrom'
+import { buildFromTitle, getStockOfferFrom } from '../../utils/getPriceFrom'
 import { Box, Grid, Typography } from '@mui/material'
 import Link from 'next/link'
 import React, { useRef } from 'react'
@@ -38,7 +38,7 @@ const Model2050: React.FC<SetComponentProps> = ({ models, colors, connections }:
 	const model = models.find(model => model.id === '2050')
 	if (!model) return null
 
-	const priceFrom = getStockPriceFrom({ models, colors, connections, familyCodes: ['2050'] })
+	const offer = getStockOfferFrom({ models, colors, connections, familyCodes: ['2050'] })
 	return (
         <Box
 			itemScope
@@ -58,8 +58,8 @@ const Model2050: React.FC<SetComponentProps> = ({ models, colors, connections }:
 				content='Сталь'
 			/>
             <PageHeader
-				title={priceFrom ? `Arbonia 2050 — радиатор высотой 50 см: цена от ${formatPriceFrom(priceFrom)}` : 'Arbonia 2050 — радиатор высотой 50 см: цены и наличие'}
-				description='Двухтрубчатые радиаторы Arbonia 2050 в наличии (высота 50 см). 📦 Склады в Мск и СПб. 🛡️ Официальная гарантия 10 лет. 🚚 Доставка по России.'
+				title={offer ? buildFromTitle('Arbonia (Арбония) 2050', 'радиатор высотой 50 см', 'радиатор высотой 50 см', offer) : 'Arbonia (Арбония) 2050 — радиатор высотой 50 см: цены и наличие'}
+				description='Двухтрубчатые радиаторы Arbonia 2050 в наличии (высота 50 см). Склады в Мск и СПб. Официальная гарантия 10 лет. Доставка по России.'
 			/>
             <PageTitle
 				header={'Специализированный магазин Arbonia в России'}

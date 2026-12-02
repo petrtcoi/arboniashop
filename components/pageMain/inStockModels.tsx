@@ -40,6 +40,10 @@ export function InStockModels() {
 					</a>
 					, доступных для заказа.
 				</Typography>
+				<Typography sx={{ ...styles.standardText, marginTop: '10px' }}>
+					Не знаете, сколько секций нужно?{' '}
+					<a href='/podbor'>Подберите радиатор по площади комнаты</a>.
+				</Typography>
 			</Box>
 
             {/* Стандартная высота */}

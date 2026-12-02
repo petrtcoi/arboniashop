@@ -117,6 +117,13 @@ export const ArticleProductStrip: React.FC<FullProps> = ({ data }) => {
 				>
 					Отправить запрос
 				</a>
+				{' '}
+				<a
+					href='/podbor'
+					style={{ color: '#1976D2' }}
+				>
+					Подобрать по площади
+				</a>
 			</Typography>
 		</Box>
 	)

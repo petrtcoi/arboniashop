@@ -146,6 +146,9 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 
 				<h2 style={{ marginTop: '40px' }}>Онлайн калькулятор подбора радиатора Arbonia 2180</h2>
 				<p>
+					Подобрать любую складскую модель Arbonia по площади — <a href='/podbor'>на странице подбора</a>.
+				</p>
+				<p>
 					Мощность секции Arbonia 2180 при ΔT={deltaT} °C: <b>{sectionPower} Вт</b>.
 					Режим 75/65/20 соответствует ΔT=50 °C, 85/75/20 — ΔT=60 °C.
 				</p>

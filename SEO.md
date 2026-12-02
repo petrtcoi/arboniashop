@@ -124,3 +124,7 @@
 Сборка на REG из коммита `3d77b06` (тот же рецепт). Релиз `/srv/homekomfort/releases/arboniashop-20261202-w2-3d77b06`. Проверка на порту 3112: 465 страниц, sitemap 273 URL (+/podbor), `/podbor` с расчётом по умолчанию в HTML, «В корзину» кладёт ровно выбранную позицию (3057/22, 45 917 ₽, кронштейны W161 отдельной строкой), статья connections с таблицей кодов, консоль без ошибок. Переключено 02.12.2026 по «да» владельца: `zz-conv-20261202.conf` → новый релиз (прежнее содержимое — `/root/arboniashop-zz-conv-20261202.conf.bak`, релиз `arboniashop-20261202-conv-05a4fc6`). `release.conf` теперь указывает на `arboniashop-20261125-amo` (релизы `-hydration*` удалены). **Откат:** вернуть WorkingDirectory `arboniashop-20261202-conv-05a4fc6` в `zz-conv-20261202.conf`, `daemon-reload`, рестарт.
 
 Фид в Яндекс Товарах всё ещё не подан: кабинет отвечает «Ваш сайт — не интернет-магазин» (повторить позже). Цены по решению владельца 02.12 не меняются.
+
+## Dependabot 02.12.2026 (PR #6)
+
+Алерты #309 (cross-spawn, critical), #308 и #310 (minimatch, medium) — только dev-зависимости (eslint), на работающий сайт не влияли. `cross-spawn` 7.0.6 → 7.1.2 в lock-файле, `minimatch` 10.2.6 → 11.0.8 через `overrides` в package.json (исправленной 10.x нет). Проверено на REG во временном каталоге: `npm ci --include=dev`, `next build` (465 страниц), next-sitemap; `npm audit` и `npm audit --omit=dev` — 0 уязвимостей. Прод не пересобирался: рабочие зависимости и код не изменились. Известное, не связанное с этим: `eslint` падает с «typescript-eslint does not support TS 7.0».

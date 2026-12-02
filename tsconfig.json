@@ -27,6 +27,8 @@
     "pages/_middleware.js"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+		"audit",
+		"content-drafts"
   ]
 }

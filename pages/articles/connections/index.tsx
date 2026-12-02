@@ -1,5 +1,5 @@
 import { Box, Button, Typography } from '@mui/material'
-import { NextPage } from 'next'
+import { GetStaticProps, NextPage } from 'next'
 import Head from 'next/head'
 import Script from 'next/script'
 import React from 'react'
@@ -10,7 +10,9 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
 import { ArticleStripCompactSlot } from '../../../components/articles/ArticleProductStrip'
-import { getArticleStaticProps } from '../../../utils/articleStrip'
+import getConnectionsData from '../../../api_utils/getConnectionsData'
+import getModelsData from '../../../api_utils/getModelsData'
+import { buildArticleStrip } from '../../../utils/articleStrip'
 
 const faqItems = [
 	{
@@ -43,9 +45,8 @@ const faqItems = [
 const articleJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
-	headline: 'Нижнее подключение Arbonia №69 ТВВ: схема, клапан и термоголовка',
-	description:
-		'Подробное руководство по нижнему подключению радиаторов Arbonia №69 ТВВ: шаг 50 мм, подача и обратка, узел, встроенный клапан, термоголовка, монтаж и ошибки.',
+	headline: 'Подключение радиаторов Arbonia (Арбония): коды №12, №69 ТВВ, боковое и нижнее',
+	description: 'Коды подключения радиаторов Arbonia: боковое №12, нижнее №69 ТВВ, №98, №99. Что означает код, что есть в наличии, как не перепутать подачу и обратку.',
 	mainEntityOfPage: 'https://arboniashop.ru/articles/connections',
 	author: { '@type': 'Organization', name: 'ArboniaShop' },
 	publisher: { '@type': 'Organization', name: 'ArboniaShop' },
@@ -63,26 +64,38 @@ const faqJsonLd = {
 
 const cellStyle: React.CSSProperties = { border: '1px solid #dddddd', padding: '10px 12px', verticalAlign: 'top' }
 
-const ArticlePage: NextPage = () => {
+type ConnectionRow = {
+	id: string
+	code: string
+	description: string
+	/** «боковое» или «нижнее». */
+	kind: string
+	/** Серии, в которых есть складские позиции с этим подключением; пусто — только под заказ. */
+	stockSeries: string[]
+}
+
+type ArticlePageProps = { connectionRows: ConnectionRow[] }
+
+const ArticlePage: NextPage<ArticlePageProps> = ({ connectionRows }) => {
 	return (
         <Box>
             <Head><link key='canonical' rel='canonical' href='https://arboniashop.ru/articles/connections' /></Head>
             <Script id='connections-article-jsonld' type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
             <Script id='connections-faq-jsonld' type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
             <PageHeader
-				title='Нижнее подключение Arbonia №69 ТВВ: схема, клапан и термоголовка'
-				description='Как устроено нижнее подключение радиаторов Arbonia №69 ТВВ: межосевое расстояние 50 мм, подача и обратка, встроенный клапан, узел, термоголовка, монтаж и частые ошибки.'
+				title='Подключение радиаторов Arbonia (Арбония): коды №12, №69 ТВВ, боковое и нижнее'
+				description='Коды подключения радиаторов Arbonia: боковое №12, нижнее №69 ТВВ, №98, №99. Что означает код, что есть в наличии, как не перепутать подачу и обратку.'
 			/>
             <PageTitle
 				breadcrumbs={[
 					{ title: 'Главная', link: '/' },
 					{ title: 'Полезная информация', link: '/articles' },
-					{ title: 'Нижнее подключение Arbonia №69 ТВВ', link: '/articles/connections' },
+					{ title: 'Подключение радиаторов Arbonia', link: '/articles/connections' },
 				]}
 			/>
             <Hero
 				imgPath='/images/articles/100.jpg'
-				header='Нижнее подключение Arbonia №69 ТВВ'
+				header='Подключение радиаторов Arbonia: коды и схемы'
 				subheader='Как подготовить выводы, выбрать узел и не перепутать подачу с обраткой'
 			/>
             <Box sx={{ ...global.pagePadding, maxWidth: '920px', margin: 'auto' }}>
@@ -164,6 +177,43 @@ const ArticlePage: NextPage = () => {
 						требует более точной разметки. При замене старой батареи боковой вариант часто экономит время и снижает риск
 						повреждения отделки. Выбирать нужно не по внешнему виду одного элемента, а по всей схеме — от стояка или
 						коллектора до способа регулирования прибора.
+					</Typography>
+				</Box>
+
+				<Box sx={{
+                    marginTop: '38px'
+                }}>
+					<Typography component='h2' variant='h5'>Коды подключения Arbonia</Typography>
+					<Typography
+                        sx={{
+                            marginTop: '14px',
+                            ...styles.standardText
+                        }}>
+						Подключение у Arbonia обозначается номером: №12 — боковое, остальные коды в таблице — нижнее. Ниже все коды из
+						нашего каталога и то, какие из них есть в складской программе. Остальные исполнения делают под заказ.
+					</Typography>
+					<Box sx={{ overflowX: 'auto', marginTop: '18px' }}>
+						<table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
+							<thead><tr><th style={{ ...cellStyle, background: '#f6f6f6' }}>Код</th><th style={{ ...cellStyle, background: '#f6f6f6' }}>Что это</th><th style={{ ...cellStyle, background: '#f6f6f6' }}>Подключение</th><th style={{ ...cellStyle, background: '#f6f6f6' }}>Складская программа</th></tr></thead>
+							<tbody>
+								{connectionRows.map(row => (
+									<tr key={row.id}>
+										<td style={cellStyle}>{row.code}</td>
+										<td style={cellStyle}>{row.description}</td>
+										<td style={cellStyle}>{row.kind}</td>
+										<td style={cellStyle}>{row.stockSeries.length > 0 ? `В наличии: ${row.stockSeries.join(', ')}` : 'Под заказ'}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</Box>
+					<Typography
+                        sx={{
+                            marginTop: '16px',
+                            ...styles.standardText
+                        }}>
+						ТВВ означает встроенный термовентиль вверху, ТВН — внизу. Пример: Arbonia 2180 на 8 секций
+						с нижним подключением <a href='/models/2180-9016-69tvv/8'>№69 ТВВ</a> и с боковым <a href='/models/2180-9016-12/8'>№12</a>.
 					</Typography>
 				</Box>
 
@@ -316,6 +366,13 @@ const ArticlePage: NextPage = () => {
 						Высоту выбирают по месту установки, глубину — по доступному пространству, число секций — по расчётной
 						мощности. Белый RAL 9016 чаще доступен быстрее, а другие цвета и исполнения требуют проверки срока.
 					</Typography>
+					<Typography
+                        sx={{
+                            marginTop: '14px',
+                            ...styles.standardText
+                        }}>
+						Для примера, вертикальный Arbonia 2180 на 8 секций: <a href='/models/2180-9016-69tvv/8'>с нижним подключением №69 ТВВ</a> и <a href='/models/2180-9016-12/8'>с боковым №12</a>.
+					</Typography>
 					<Box
                         sx={{
                             marginTop: '22px',
@@ -364,4 +421,19 @@ const ArticlePage: NextPage = () => {
 
 export default ArticlePage
 
-export const getStaticProps = getArticleStaticProps('connections')
+export const getStaticProps: GetStaticProps<ArticlePageProps> = async () => {
+	const [models, connections, articleStrip] = await Promise.all([getModelsData(), getConnectionsData(), buildArticleStrip('connections')])
+	const connectionRows: ConnectionRow[] = connections.map(connection => {
+		const series = models
+			.filter(model => model.inStock === 'true' && model.connection === connection.id)
+			.map(model => model.id.split('-')[0])
+		return {
+			id: connection.id,
+			code: connection.nameShort,
+			description: connection.description,
+			kind: connection.id.startsWith('12') ? 'боковое' : 'нижнее',
+			stockSeries: Array.from(new Set(series)).sort(),
+		}
+	})
+	return { props: { connectionRows, articleStrip } }
+}

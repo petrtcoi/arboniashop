@@ -8,6 +8,7 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const siteUrl = 'https://arboniashop.ru'
 const slug = 'arbonia-2050-ili-3050'
@@ -300,3 +301,5 @@ const ArticlePage: NextPage = () => {
 }
 
 export default ArticlePage
+
+export const getStaticProps = getArticleStaticProps('arbonia-2050-ili-3050')

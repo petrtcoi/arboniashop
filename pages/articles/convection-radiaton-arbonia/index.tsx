@@ -10,6 +10,7 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 type ArticlePageProps = {}
 
@@ -419,8 +420,4 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 
 export default ArticlePage
 
-export async function getStaticProps() {
-	return {
-		props: {}, // will be passed to the page component as props
-	}
-}
+export const getStaticProps = getArticleStaticProps('convection-radiaton-arbonia')

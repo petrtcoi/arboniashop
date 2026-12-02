@@ -9,6 +9,8 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { ArticleStripCompactSlot } from '../../../components/articles/ArticleProductStrip'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const siteUrl = 'https://arboniashop.ru'
 const slug = 'radiator-pod-nizkiy-podokonnik'
@@ -242,6 +244,8 @@ const ArticlePage: NextPage = () => {
 					</table>
 				</Box>
 
+				<ArticleStripCompactSlot />
+
 				<SectionHeading>Как выбрать радиатор под низкий подоконник по размерам</SectionHeading>
 				<Paragraph marginTop='0'>
 					Первый замер - расстояние от чистового пола до нижней плоскости подоконника в нескольких точках, потому что
@@ -394,3 +398,5 @@ const ArticlePage: NextPage = () => {
 }
 
 export default ArticlePage
+
+export const getStaticProps = getArticleStaticProps('radiator-pod-nizkiy-podokonnik')

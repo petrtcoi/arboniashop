@@ -9,6 +9,8 @@ import PageHeader from '../../../components/pageHeader/pageHeader'
 import PageTitle from '../../../components/pageTitle/pageTitle'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { ArticleStripCompactSlot } from '../../../components/articles/ArticleProductStrip'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const faqItems = [
 	{
@@ -134,6 +136,8 @@ const ArticlePage: NextPage = () => {
 						полный комплект для присоединения к трубам.
 					</Typography>
 				</Box>
+
+				<ArticleStripCompactSlot />
 
 				<Box sx={{
                     marginTop: '38px'
@@ -359,3 +363,5 @@ const ArticlePage: NextPage = () => {
 }
 
 export default ArticlePage
+
+export const getStaticProps = getArticleStaticProps('connections')

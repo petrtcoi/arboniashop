@@ -9,6 +9,7 @@ import PageTitle from '../../../components/pageTitle/pageTitle'
 import JsonLd from '../../../components/seo/JsonLd'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 const faqItems = [
 	{
@@ -353,3 +354,5 @@ const ArticlePage: NextPage = () => {
 }
 
 export default ArticlePage
+
+export const getStaticProps = getArticleStaticProps('panorama')

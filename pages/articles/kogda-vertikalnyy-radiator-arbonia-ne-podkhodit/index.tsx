@@ -8,6 +8,7 @@ import { NextPage } from 'next/types'
 import * as styles from '../../../styles/styles'
 import global from '../../../variables/global'
 import tableStyle from './index.module.css'
+import { getArticleStaticProps } from '../../../utils/articleStrip'
 
 type ArticlePageProps = {}
 
@@ -344,8 +345,4 @@ const ArticlePage: NextPage<ArticlePageProps> = () => {
 
 export default ArticlePage
 
-export async function getStaticProps() {
-	return {
-		props: {},
-	}
-}
+export const getStaticProps = getArticleStaticProps('kogda-vertikalnyy-radiator-arbonia-ne-podkhodit')
